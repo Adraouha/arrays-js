@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasajeros del Titanic</title>
+
+  <style>
+
+    body{
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: rgb(20, 17, 17);
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1{
+      color: rgb(255, 0, 0);
+    }
+
+    button{
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: rgb(255, 0, 21);
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    button:hover{
+      background-color: orange;
+    }
+
+    .panel{
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .caja{
+      width: 300px;
+      background-color: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: left;
+      border: 1px solid rgba(248, 2, 2, 0.2);
+    }
+    #resultado{
+      background-color: rgba(249, 0, 0);
+      border: 1px solid rgba(239, 2, 2);
+      color: #ffffff;
+    }
+
+    #resultado h2{
+      color: #ffffff;
+    }
+
+    h2{
+      color: rgb(239, 8, 8);
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Pasajeros del Titanic</h1>
+
+  <button onclick="iniciarViaje()">
+    Crear lista de pasajeros
+  </button>
+
+  <div class="panel">
+
+    <div id="inicial" class="caja"></div>
+
+    <div id="baja" class="caja"></div>
+
+    <div id="nuevos" class="caja"></div>
+
+    <div id="resultado" class="caja"></div>
+
+  </div>
+
+  <script>
+
+    function iniciarViaje(){
+
+      // ARRAY VACÍO
+      let pasajeros = [];
+
+      // =========================================
+      // 1. EL USUARIO INTRODUCE 12 PASAJEROS
+      // =========================================
+
+      for(let i = 1; i <= 12; i++){
+
+        let nombre = prompt(`Introduce el nombre del pasajero ${i}`);
+
+        pasajeros.push(nombre);
+      }
+
+      // Guardamos copia de la lista inicial
+      let listaInicial = [pasajeros];
+
+      // =========================================
+      // 2. LOS DOS ÚLTIMOS SE DAN DE BAJA
+      // =========================================
+
+      let eliminado1 = pasajeros.pop();
+      let eliminado2 = pasajeros.pop();
+
+      // =========================================
+      // 3. DOS NUEVOS PASAJEROS SE APUNTAN
+      // =========================================
+
+      let nuevoPasajero1 = prompt("Introduce el nuevo pasajero 1");
+      let nuevoPasajero2 = prompt("Introduce el nuevo pasajero 2");
+
+      pasajeros.push(nuevoPasajero1);
+      pasajeros.push(nuevoPasajero2);
+
+      // =========================================
+      // 4. EL SEGUNDO PASAJERO SE PONE ENFERMO
+      // =========================================
+
+      let sustituto = prompt("Introduce el sustituto del pasajero enfermo");
+
+      pasajeros.splice(1, 1, sustituto);
+
+      // =========================================
+      // MOSTRAR RESULTADOS
+      // =========================================
+
+      // LISTA INICIAL
+      document.getElementById("inicial").innerHTML = `
+        <h2>Lista inicial</h2>
+        <ol>
+          ${listaInicial.map(p => `<li>${p}</li>`).join("")}
+        </ol>
+      `;
+
+      // ELIMINADOS
+      document.getElementById("baja").innerHTML = `
+        <h2>Últimos eliminados</h2>
+        <p><strong>1:</strong> ${eliminado1}</p>
+        <p><strong>2:</strong> ${eliminado2}</p>
+      `;
+
+      // SUSTITUTO
+      document.getElementById("nuevos").innerHTML = `
+        <h2>Sustituto</h2>
+        <p>${sustituto}</p>
+      `;
+
+      // NUEVOS PASAJEROS
+      document.getElementById("nuevos").innerHTML += `
+        <h2>Nuevos pasajeros</h2>
+        <p><strong>1:</strong> ${nuevoPasajero1}</p>
+        <p><strong>2:</strong> ${nuevoPasajero2}</p>
+      `;
+
+
+
+      // LISTA FINAL
+      document.getElementById("resultado").innerHTML = `
+        <h2>Lista final</h2>
+        <ol>
+          ${pasajeros.map(p => `<li>${p}</li>`).join("")}
+        </ol>
+      `;
+    }
+
+  </script>
+
+</body>
+</html>
